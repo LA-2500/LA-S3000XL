@@ -10,9 +10,9 @@ Extended operating system for the **Akai S3000XL**, loaded from a SCSI disk imag
 
 | | |
 |---|---|
-| **[⬇ OS Patcher v2.07 (HTML)](../../releases/latest/download/LA-S3000XL-OS-Patcher.html)** | Makes the disk image from your own copy of OS 2.00, in the browser |
+| **[⬇ OS Patcher v2.09 (HTML)](../../releases/latest/download/LA-S3000XL-OS-Patcher.html)** | Makes the disk image from your own copy of OS 2.00, in the browser |
 | **[⬇ Quick Start (PDF)](../../releases/latest/download/LA-S3000XL-Quick-Start.pdf)** | Installation and first steps |
-| **[⬇ Operator's Manual v2.07 (PDF)](../../releases/latest/download/LA-S3000XL-Manual-v2.07.pdf)** | Full reference |
+| **[⬇ Operator's Manual v2.09 (PDF)](../../releases/latest/download/LA-S3000XL-Manual-v2.09.pdf)** | Full reference |
 
 The Akai OS is not distributed here. Your own copy of S3000XL OS 2.00 is required: the image of a disk on which a 2.00 unit has saved its operating system, or a 512 KB ROM image.
 
@@ -32,6 +32,7 @@ The Akai OS is not distributed here. Your own copy of S3000XL OS 2.00 is require
 | Recording | 7.00 to 44.10 kHz; 4, 8, 12 or 16 bits; pitch 0 to +24 semitones; no preset record time; automatic names |
 | Zones | Up to 64, set by playing MIDI keys along with the sound; moved to the nearest hit; editable; makes the samples and a program with each zone on its key; mono and stereo |
 | Trim | Start and end move from hit to hit, switchable |
+| Sample pages | Open on the sample of the edited keygroup; a MIDI key selects the sample it plays in the active program |
 | Print Effect | Hall reverb and stereo delay after the Ensoniq ASR-10, four presets each, all parameters; preview; undo; no EB16 board necessary |
 | Start | One blank program |
 
@@ -65,7 +66,7 @@ Everything else works as in OS 2.00, including file formats.
 ## Verification status
 
 - Start from disk: confirmed on hardware with ROM 1.50 and a ZuluSCSI.
-- Version 2.07: tested in emulation (MAME), hardware test open. It corrects faults found on hardware in 2.05 and 2.06.
+- Version 2.09: tested in emulation (MAME), hardware test open.
 - Recording: MAME does not emulate the inputs, so it was tested with a simulated input signal only.
 - Not tested: units with an EB16 board, drive emulators other than ZuluSCSI.
 
@@ -78,7 +79,7 @@ Everything else works as in OS 2.00, including file formats.
 | `docs/manual/manual.html`, `docs/quickstart.html`, `tools/build_docs.py` | Manual and Quick Start sources, PDF build |
 | `docs/img`, `tools/shots.py` | Screens |
 
-SHA-256 of `HD50.img`: `30f78fe9420cec66eec34d210382c5f090f1f9e3f16f7ef7beb5badf2bc0f8d6`.
+SHA-256 of `HD50.img`: `d89cc1cefee4bb75b8ee24efc55affb95fe290fc8ba26416ff37de8ecdea65f7`.
 
 ## Contact
 

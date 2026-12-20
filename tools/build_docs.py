@@ -35,7 +35,7 @@ def pdf(h, p):
 def main():
     import pypdfium2
     out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
-    for src, name in ((ROOT / 'docs/quickstart.html', 'LA-S3000XL-Quick-Start'), (ROOT / 'docs/manual/manual.html', 'LA-S3000XL-Manual-v2.07')):
+    for src, name in ((ROOT / 'docs/quickstart.html', 'LA-S3000XL-Quick-Start'), (ROOT / 'docs/manual/manual.html', 'LA-S3000XL-Manual-v2.09')):
         h, p, pages = out / (name + '.html'), out / (name + '.pdf'), {}
         for _ in range(2):
             t, ch = build(src, pages); h.write_text(t, encoding='utf-8'); pdf(h, p)

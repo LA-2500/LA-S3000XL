@@ -13,13 +13,13 @@
 <section class="title">
   <div class="line">STEREO DIGITAL SAMPLER</div><div class="rule"></div>
   <div class="model">LA S3000XL</div>
-  <div class="ver">OS Version 2.07 &middot; for the Akai S3000XL</div>
+  <div class="ver">OS Version 2.09 &middot; for the Akai S3000XL</div>
   <div class="book">Operator&rsquo;s Manual</div>
 </section>
 <section class="toc page-break"><h2>Contents</h2>@@TOC@@</section>
 
 <h1 class="chapter" id="c1"><small>Chapter 1</small>Introduction</h1>
-<p>LA S3000XL is an extended operating system for the Akai S3000XL. It adds a new record page, zone assignment from a MIDI keyboard, hit detection on the TRIM page and effects that are printed into samples. This manual describes version 2.07 and only the functions that differ from OS 2.00. The factory manual remains valid for everything else.</p>
+<p>LA S3000XL is an extended operating system for the Akai S3000XL. It adds a new record page, zone assignment from a MIDI keyboard, hit detection on the TRIM page and effects that are printed into samples. This manual describes version 2.09 and only the functions that differ from OS 2.00. The factory manual remains valid for everything else.</p>
 <div class="note warn"><strong>Disclaimer.</strong> Third-party software, not made, tested or supported by Akai Professional. No warranty of any kind, no liability for damage or loss of data. Use is entirely at your own risk.</div>
 <h2>How it works</h2>
 <p>At power-on the S3000XL looks for an operating system on a floppy disk, then on the first volume of the SCSI disk with ID 5. LA S3000XL uses this standard function. It is loaded into RAM at every power-on.</p>
@@ -32,7 +32,7 @@
 <table>
 <tr><th>Item</th><th>Status</th></tr>
 <tr><td>Start from disk</td><td>Confirmed on hardware: unit with ROM 1.50, ZuluSCSI</td></tr>
-<tr><td>Version 2.07</td><td>Tested in emulation (MAME). Hardware test open. It corrects faults found on hardware in 2.05 and 2.06</td></tr>
+<tr><td>Version 2.09</td><td>Tested in emulation (MAME). Hardware test open</td></tr>
 <tr><td>Recording</td><td>MAME does not emulate the inputs. Tested with a simulated input signal only</td></tr>
 <tr><td>Units with an EB16 effects board</td><td>Not tested</td></tr>
 </table>
@@ -117,13 +117,20 @@
 <li><span class="key">F7</span> STOP or the end of the sound ends the last zone.</li>
 </ol>
 {{shot:zone_play|Zones while the sound plays}}
-<p>With <span class="lcd">auto:ON</span>, each start is moved to the nearest hit. <span class="key">F1</span> AUTO switches this off and on.</p>
+<p>With <span class="lcd">auto:ON</span>, each start is moved to the nearest hit.</p>
+<p>The page then shows only two keys. MIDI keys still play the zones, so you can check them.</p>
+<table>
+<tr><th>Key</th><th>Function</th></tr>
+<tr><td><span class="key">F7</span> GO</td><td>Keeps the zones. The editing keys appear</td></tr>
+<tr><td><span class="key">F8</span> CNCL</td><td>Clears the zones: play the keys again</td></tr>
+</table>
 <h2>Editing zones</h2>
 {{shot:zone_edit2|Editing zone 2 of 3}}
 <table>
 <tr><th>Control</th><th>Function</th></tr>
 <tr><td>MIDI key</td><td>Selects the zone on that key and plays it</td></tr>
 <tr><td><span class="key">ENT/PLAY</span></td><td>Plays the zone again</td></tr>
+<tr><td><span class="key">F1</span> AUTO</td><td>Switches <span class="lcd">auto</span> off and on</td></tr>
 <tr><td>Wheel</td><td>Moves the start or end: from hit to hit with <span class="lcd">auto:ON</span>, by the selected digit with <span class="lcd">auto:OFF</span></td></tr>
 <tr><td>Cursor keys</td><td>Select the digit</td></tr>
 <tr><td><span class="key">F2</span> PREV, <span class="key">F3</span> NEXT</td><td>Select another zone</td></tr>
@@ -140,6 +147,14 @@
 <li>Each sample has 0.5 ms of extra sound at both ends where the source has it. The start point stays on the hit.</li>
 <li>A stereo pair (<span class="lcd">-L</span> and <span class="lcd">-R</span>) is divided together and stays stereo.</li>
 <li>To change the pitch of all zones at once, use <span class="lcd">ED: ALL</span> on the SMP2 page of the program.</li>
+</ul>
+
+<h2>Sample pages follow the program</h2>
+<ul>
+<li>From program edit, <span class="key">SAMPLE</span> and Edit open the sample of the keygroup you were editing. On the SMPL pages it is the zone the cursor is on; on other pages the first zone whose sample is in memory. Coming from any other mode, the sample stays as it was.</li>
+<li>On the sample edit pages a MIDI key selects the sample it plays in the active program: the keygroup the key is in, then the zone its velocity is in. The page shows that sample at once. A key outside every keygroup changes nothing.</li>
+<li><span class="key">ENT/PLAY</span> plays the selected sample.</li>
+<li><span class="lcd">monitoring program</span> (SAMPLES IN MEMORY page) now starts on the active program, and the program the ZONE page makes becomes active. Set it to <span class="lcd">-</span> to make the keys play the selected sample, as in the original OS; the keys then select nothing.</li>
 </ul>
 
 <h1 class="chapter" id="c5"><small>Chapter 5</small>Trim with Hit Detection</h1>
@@ -192,6 +207,8 @@
 <h1 class="chapter" id="c7"><small>Chapter 7</small>Versions</h1>
 <table>
 <tr><th>Version</th><th>Changes</th></tr>
+<tr><td>2.09</td><td>MIDI keys select their sample on the sample edit pages; <span class="lcd">monitoring program</span> starts on the active program; <span class="key">ENT/PLAY</span> plays the selected sample</td></tr>
+<tr><td>2.08</td><td>The sample pages open on the sample of the edited keygroup; ZONE asks GO or CNCL before editing</td></tr>
 <tr><td>2.07</td><td>First public version. Corrects wrong pitch, early cut-off and hanging sounds on the ZONE page; the same fault could affect HEAR and recording</td></tr>
 <tr><td>2.06</td><td>Corrects crashes caused by incoming MIDI</td></tr>
 <tr><td>2.05</td><td>HEAR on the PRINT EFFECT page</td></tr>
