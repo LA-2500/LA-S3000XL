@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LA S3000XL OS Patcher v@@VERSION@@</title>
+<style>
+:root { --bg:#f4f3ef; --panel:#fff; --text:#1d1d1b; --muted:#66645e; --line:#b9b6ad; --accent:#a8321f; --on-accent:#fff; --ok:#1f6f43; --bad:#a8321f; }
+@media (prefers-color-scheme: dark) { :root { --bg:#171716; --panel:#232321; --text:#efede7; --muted:#a8a59d; --line:#55534d; --accent:#ec7a63; --on-accent:#1d1d1b; --ok:#71c997; --bad:#f09380; } }
+* { box-sizing:border-box; }
+body { margin:0; padding:48px 16px; background:var(--bg); color:var(--text); font:16px/1.5 system-ui, "Segoe UI", sans-serif; }
+main { max-width:600px; margin:0 auto; }
+h1 { margin:0 0 4px; font-size:26px; line-height:1.2; }
+h2 { margin:32px 0 8px; font-size:17px; }
+p { margin:0 0 8px; }
+.sub { color:var(--muted); margin-bottom:24px; }
+#drop { position:relative; display:block; padding:40px 20px; background:var(--panel); border:2px dashed var(--line); border-radius:8px; text-align:center; cursor:pointer; }
+#drop.over, #drop:hover { border-color:var(--accent); }
+#drop:focus-within { outline:2px solid var(--accent); outline-offset:2px; }
+#drop strong { display:block; }
+#drop span { color:var(--muted); font-size:14px; }
+#drop input { position:absolute; opacity:0; width:1px; height:1px; }
+#status { min-height:24px; margin-top:16px; }
+#status[data-state="ok"] { color:var(--ok); font-weight:600; }
+#status[data-state="bad"] { color:var(--bad); font-weight:600; }
+#out { display:none; gap:12px; flex-wrap:wrap; }
+#out.show { display:flex; }
+#out a { padding:12px 20px; background:var(--accent); color:var(--on-accent); border-radius:6px; font-weight:600; text-decoration:none; }
+ol, ul { margin:0; padding-left:22px; }
+li { margin-bottom:6px; }
+code { font:14px Consolas, "DejaVu Sans Mono", monospace; overflow-wrap:anywhere; }
+table { width:100%; border-collapse:collapse; font-size:14px; }
+th, td { padding:4px 8px 4px 0; text-align:left; vertical-align:top; border-top:1px solid var(--line); }
+.note { color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+<h1>LA S3000XL OS Patcher</h1>
+<p class="sub">Version @@VERSION@@. Input: your own copy of the Akai S3000XL OS 2.00. Output: <code>HD50.img</code>, a 128 MB SCSI disk image that starts the sampler with LA S3000XL.</p>
+<label id="drop">
+  <input id="file" type="file">
+  <strong>Drop the file with OS 2.00 here</strong>
+  <span>or click to choose it</span>
+</label>
+<p id="status" role="status"></p>
+<div id="out"></div>
+
+<h2>Accepted input files</h2>
+<ul>
+  <li>The image of a disk on which an S3000XL with OS 2.00 has saved its operating system (SAVE page, type of save: OPERATING SYSTEM).</li>
+  <li>A 512 KB ROM image of OS 2.00 (both ROMs joined), or the 256 KB OS file by itself.</li>
+</ul>
+<p class="note">Other OS versions are not accepted.</p>
+
+<h2>Before use</h2>
+<ul>
+  <li>Third-party software, not made, tested or supported by Akai. Use is at your own risk. No warranty of any kind.</li>
+  <li>The sampler's ROM is not changed. Without the disk image the sampler starts with its own OS.</li>
+  <li>If the card already holds an <code>HD50.img</code>, keep a copy of it. The new file replaces it, with all volumes in it.</li>
+  <li><strong>Do not rename the file.</strong> In the name, <code>5</code> is the SCSI ID, and the sampler looks for its OS at ID 5. If the browser saved <code>HD50 (1).img</code>, change it back to <code>HD50.img</code>.</li>
+</ul>
+
+<h2>File data</h2>
+<table id="data"></table>
+<p class="note">The file is processed in this browser. Nothing is uploaded. The disk image is verified before it can be saved.</p>
+</main>
+<script>
+var PATCH = @@PATCH@@;
+(function () {
+  'use strict';
+  var T = new Uint32Array(256);
+  for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; T[n] = c >>> 0; }
+  function crc32(u) { var c = 0xFFFFFFFF; for (var i = 0; i < u.length; i++) c = T[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+
+  async function ops(f) {
+    var b = atob(f.ops), u = new Uint8Array(b.length);
+    for (var i = 0; i < u.length; i++) u[i] = b.charCodeAt(i);
+    var s = new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate'));
+    var o = new Uint8Array(await new Response(s).arrayBuffer());
+    if (o.length !== f.opsSize) throw new Error('The patch data in this page is damaged. Download the patcher again.');
+    return o;
+  }
+  function build(base, o, size) {
+    var out = new Uint8Array(size), p = 0, q = 0;
+    function rd() { var v = 0, m = 1, b; do { b = o[p++]; v += (b & 127) * m; m *= 128; } while (b > 127); return v; }
+    while (p < o.length) {
+      var h = rd(), len = Math.floor(h / 2);
+      if (h & 1) { var a = rd(); out.set(base.subarray(a, a + len), q); } else { out.set(o.subarray(p, p + len), q); p += len; }
+      q += len;
+    }
+    if (q !== size) throw new Error('Internal check failed: wrong output size.');
+    return out;
+  }
+  // every place in the file where an S3000XL OS can start; read in parts, so that large disk images work
+  async function find(file) {
+    var m = PATCH.mark.split('').map(function (c) { return c.charCodeAt(0); }), PART = 1 << 25, res = [];
+    for (var at = 0; at < file.size; at += PART) {
+      var u = new Uint8Array(await file.slice(at, at + PART + m.length - 1).arrayBuffer());
+      for (var i = u.indexOf(m[0]); i >= 0; i = u.indexOf(m[0], i + 1)) {
+        for (var k = 1; k < m.length && u[i + k] === m[k]; k++);
+        var s = at + i - PATCH.markAt;
+        if (k === m.length && s >= 0 && s + PATCH.osSize <= file.size) res.push(s);
+      }
+    }
+    return res;
+  }
+  // File or Blob -> Uint8Array of the disk image, or throws with the reason
+  async function patch(file) {
+    var places = await find(file), o = await ops(PATCH), c = null;
+    if (!places.length) throw new Error('No S3000XL operating system found in this file.');
+    for (var s of places) {
+      var d = build(new Uint8Array(await file.slice(s, s + PATCH.osSize).arrayBuffer()), o, PATCH.packed);
+      if (crc32(d) === PATCH.packedCrc) { c = d; break; }
+    }
+    if (!c) throw new Error('This file holds an S3000XL operating system, but not the unmodified OS 2.00.');
+    var img = new Uint8Array(PATCH.out.size), B = PATCH.block;
+    PATCH.runs.forEach(function (r) { for (var n = 0; n < r[1]; n++) img.set(c.subarray(r[2] * B, (r[2] + 1) * B), (r[0] + n) * B); });
+    if (crc32(img) !== PATCH.out.crc32) throw new Error('Internal check failed: the disk image does not match the release file.');
+    return img;
+  }
+  window.LAS3000XL = { patch: patch, crc32: crc32 };
+
+  var input = document.getElementById('file'), drop = document.getElementById('drop'), status = document.getElementById('status'), out = document.getElementById('out'), urls = [];
+  function show(state, text) { status.dataset.state = state; status.textContent = text; }
+  async function handle(file) {
+    if (!file) return;
+    urls.forEach(URL.revokeObjectURL); urls = []; out.textContent = ''; out.classList.remove('show');
+    show('', 'Checking ' + file.name + '...');
+    try {
+      if (typeof DecompressionStream === 'undefined') throw new Error('This browser is too old. Use a current version of Chrome, Edge, Firefox or Safari.');
+      var a = document.createElement('a'), url = URL.createObjectURL(new Blob([await patch(file)], { type: 'application/octet-stream' }));
+      urls.push(url); a.href = url; a.download = PATCH.out.name; a.textContent = 'Save ' + PATCH.out.name; out.appendChild(a);
+      out.classList.add('show');
+      show('ok', 'Done, verified. Save the file and do not rename it.');
+    } catch (e) { show('bad', e.message); }
+  }
+  input.addEventListener('change', function () { handle(input.files[0]); input.value = ''; });
+  ['dragenter', 'dragover'].forEach(function (t) { window.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  window.addEventListener('dragleave', function (e) { if (!e.relatedTarget) drop.classList.remove('over'); });
+  window.addEventListener('drop', function (e) { e.preventDefault(); drop.classList.remove('over'); handle(e.dataTransfer.files[0]); });
+
+  var rows = [['Output: ' + PATCH.out.name, PATCH.out]];
+  rows.forEach(function (r) {
+    var tr = document.getElementById('data').insertRow();
+    tr.insertCell().textContent = r[0];
+    tr.insertCell().textContent = r[1].size.toLocaleString('en') + ' bytes';
+    var c = document.createElement('code'); c.textContent = 'SHA-256 ' + r[1].sha256; tr.insertCell().appendChild(c);
+  });
+})();
+</script>
+</body>
+</html>

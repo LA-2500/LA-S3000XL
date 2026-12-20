@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LA S3000XL Quick Start</title>
+<style>
+  :root {
+    --text: "New Century Schoolbook", "Century Schoolbook", "Century Schoolbook L", "TeX Gyre Schola", Georgia, serif;
+    --head: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+    --model: "Bookman Old Style", "Bookman", "URW Bookman", "URW Bookman L", "TeX Gyre Bonum", Georgia, serif;
+    --ink: #111;
+    --rule: #222;
+    --tint: #f3f3f0;
+  }
+  html { background: #fff; color: var(--ink); }
+  body { font-family: var(--text); font-size: 10.8pt; line-height: 1.42; max-width: 7.2in; margin: 0 auto; padding: 0.3in 0.4in 0.6in; }
+  h1, h2 { font-family: var(--head); font-weight: 700; line-height: 1.2; }
+  .top { text-align: center; border-bottom: 3px solid var(--rule); padding-bottom: 0.12in; margin-bottom: 0.2in; }
+  .top .line { font-family: var(--head); font-weight: 700; font-size: 11pt; letter-spacing: 0.3em; }
+  .top .model { font-family: var(--model); font-weight: 700; font-size: 34pt; margin: 0.04in 0; }
+  .top .book { font-family: var(--head); font-weight: 700; font-size: 15pt; }
+  h2 { font-size: 13.5pt; margin: 0.22in 0 0.06in; border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
+  ol, ul { margin: 0 0 0.1in 0.2in; padding-left: 0.15in; }
+  li { margin-bottom: 0.05in; }
+  p { margin: 0 0 0.08in; }
+  .key { font-family: var(--head); font-weight: 700; font-size: 9.5pt; white-space: nowrap; }
+  .lcd { font-family: "Consolas", "DejaVu Sans Mono", monospace; font-size: 10pt; background: var(--tint); padding: 0 3px; }
+  pre { font-family: "Consolas", "DejaVu Sans Mono", monospace; font-size: 10pt; background: var(--tint); padding: 8px 12px; margin: 0.04in 0 0.12in; }
+  .note { border-left: 4px solid var(--rule); background: var(--tint); padding: 0.06in 0.12in; margin: 0.1in 0; }
+  table { border-collapse: collapse; width: 100%; margin: 0.04in 0 0.12in; font-size: 10.5pt; }
+  th, td { border: 1px solid #999; padding: 3px 8px; text-align: left; vertical-align: top; }
+  th { font-family: var(--head); font-size: 9.5pt; white-space: nowrap; background: var(--tint); width: 1%; }
+  @page { size: letter; margin: 0.5in 0.5in 0.6in; @bottom-center { content: counter(page); font-family: Helvetica, Arial, sans-serif; font-size: 9pt; color: #555; } }
+  @media print { body { max-width: none; padding: 0; } }
+  .warn { border-left-color: #a8321f; }
+  figure { margin: 0.06in 0 0.12in; text-align: center; break-inside: avoid; }
+  figure img { width: 320px; }
+  figcaption { font-size: 9pt; color: #555; }
+  h2 { break-after: avoid; } tr, .note { break-inside: avoid; }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="line">AKAI S3000XL</div>
+  <div class="model">LA S3000XL v2.07</div>
+  <div class="book">Quick Start: Installation</div>
+</div>
+<p>LA S3000XL is an extended operating system for the S3000XL. The sampler loads it from a SCSI disk image at every power-on. The ROM inside the sampler is not changed.</p>
+<div class="note warn"><strong>Disclaimer.</strong> Third-party software, not made, tested or supported by Akai Professional. No warranty of any kind, no liability for damage or loss of data. Use is entirely at your own risk. Keep copies of your sounds.</div>
+<h2>Requirements</h2>
+<ul>
+  <li>Akai S3000XL. Start from disk is confirmed on a unit with ROM 1.50.</li>
+  <li>ZuluSCSI with an SD card, connected to the sampler. Other SCSI drive emulators are not tested.</li>
+  <li>Your own copy of OS 2.00 (step 1) and a current web browser.</li>
+  <li><span class="lcd">LA-S3000XL-OS-Patcher.html</span> (release page).</li>
+</ul>
+<h2>1. Get OS 2.00</h2>
+<p>One of these files is required:</p>
+<ul>
+  <li>The disk image on which an S3000XL with OS 2.00 has saved its operating system: SAVE page, type of save <span class="lcd">OPERATING SYSTEM</span>, first volume of the disk.</li>
+  <li>A 512 KB ROM image of OS 2.00.</li>
+</ul>
+<h2>2. Make the Disk Image</h2>
+<ol>
+  <li>Open <span class="lcd">LA-S3000XL-OS-Patcher.html</span>. Drop the file with OS 2.00 on the page. Nothing is uploaded.</li>
+  <li>Save <span class="lcd">HD50.img</span> (134,217,728 bytes).</li>
+</ol>
+<div class="note warn"><strong>Do not rename the file.</strong> The 5 in <span class="lcd">HD50.img</span> is the SCSI ID; the sampler looks for its OS at ID 5. If the browser saved <span class="lcd">HD50 (1).img</span>, restore the exact name.</div>
+<h2>3. Install</h2>
+<ol>
+  <li>If the SD card already has an <span class="lcd">HD50.img</span>, copy it to a computer first. <strong>The new file replaces it with everything in it.</strong></li>
+  <li>Copy the new <span class="lcd">HD50.img</span> to the root of the SD card.</li>
+  <li>No other device may use SCSI ID 5. The sampler itself uses ID 6.</li>
+  <li>Switch on the drive, then the sampler. Take any OS floppy disk out of the drive.</li>
+</ol>
+<h2>4. Check</h2>
+<p>The sampler loads version 2.07 and starts with one blank program, <span class="lcd">PGM01</span>. <span class="key">SAMPLE</span> shows <span class="lcd">rate:</span>, <span class="lcd">bits:</span> and <span class="lcd">pitch:</span>.</p>
+{{shot:record|RECORD SET-UP in LA S3000XL}}
+<h2>Return to the Factory OS</h2>
+<p>Switch off and remove <span class="lcd">HD50.img</span> from the SD card, or disconnect the drive. At the next power-on the sampler uses the OS in its ROM.</p>
+<h2>First Steps</h2>
+<table>
+<tr><th>Record</th><td><span class="key">SAMPLE</span>, set rate, bits and pitch, <span class="key">F2</span> REC, <span class="key">F8</span> ARM, <span class="key">F7</span> GO. <span class="key">F7</span> STOP keeps the take.</td></tr>
+<tr><th>Zones</th><td><span class="key">SAMPLE</span>, Edit, <span class="key">F7</span> ZONE. Play MIDI keys along with the sound, then <span class="key">F7</span> GO.</td></tr>
+<tr><th>Trim to hits</th><td><span class="key">SAMPLE</span>, Edit, <span class="key">F2</span> TRIM, <span class="lcd">auto:ON</span>.</td></tr>
+<tr><th>Effects</th><td><span class="key">EFFECTS</span>. <span class="key">F5</span> HEAR, <span class="key">F7</span> GO. With an EB16 board: press <span class="key">EFFECTS</span> twice.</td></tr>
+</table>
+<p>Full reference: LA S3000XL Operator&rsquo;s Manual. Contact: doctorbnetwork@gmail.com</p>
+</body>
+</html>

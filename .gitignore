@@ -1,0 +1,6 @@
+__pycache__/
+*.img
+*.IMG
+*.hdv
+*.bin
+*.BIN

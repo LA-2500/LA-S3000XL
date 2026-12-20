@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LA S3000XL Operator's Manual</title>
+<style>
+@@CSS@@
+  .title .model { font-size: 46pt; }
+</style>
+</head>
+<body>
+<section class="title">
+  <div class="line">STEREO DIGITAL SAMPLER</div><div class="rule"></div>
+  <div class="model">LA S3000XL</div>
+  <div class="ver">OS Version 2.07 &middot; for the Akai S3000XL</div>
+  <div class="book">Operator&rsquo;s Manual</div>
+</section>
+<section class="toc page-break"><h2>Contents</h2>@@TOC@@</section>
+
+<h1 class="chapter" id="c1"><small>Chapter 1</small>Introduction</h1>
+<p>LA S3000XL is an extended operating system for the Akai S3000XL. It adds a new record page, zone assignment from a MIDI keyboard, hit detection on the TRIM page and effects that are printed into samples. This manual describes version 2.07 and only the functions that differ from OS 2.00. The factory manual remains valid for everything else.</p>
+<div class="note warn"><strong>Disclaimer.</strong> Third-party software, not made, tested or supported by Akai Professional. No warranty of any kind, no liability for damage or loss of data. Use is entirely at your own risk.</div>
+<h2>How it works</h2>
+<p>At power-on the S3000XL looks for an operating system on a floppy disk, then on the first volume of the SCSI disk with ID 5. LA S3000XL uses this standard function. It is loaded into RAM at every power-on.</p>
+<ul>
+<li>The ROM is not written. There is nothing to recover: without the disk image the sampler starts with its own OS.</li>
+<li>It is a modified OS 2.00, not a new one. Voices, MIDI, disk functions and file formats are the factory ones.</li>
+<li>The added code is attached at specific addresses. The build compares the original bytes at each address and stops on any difference.</li>
+</ul>
+<h2>Verification status</h2>
+<table>
+<tr><th>Item</th><th>Status</th></tr>
+<tr><td>Start from disk</td><td>Confirmed on hardware: unit with ROM 1.50, ZuluSCSI</td></tr>
+<tr><td>Version 2.07</td><td>Tested in emulation (MAME). Hardware test open. It corrects faults found on hardware in 2.05 and 2.06</td></tr>
+<tr><td>Recording</td><td>MAME does not emulate the inputs. Tested with a simulated input signal only</td></tr>
+<tr><td>Units with an EB16 effects board</td><td>Not tested</td></tr>
+</table>
+<p>Save your work to disk often, and keep copies of important sounds.</p>
+
+<h1 class="chapter" id="c2"><small>Chapter 2</small>Installation</h1>
+<h2>Requirements</h2>
+<ul>
+<li>Akai S3000XL. Other samplers of the series are not supported.</li>
+<li>ZuluSCSI with an SD card. Other drive emulators are not tested.</li>
+<li>Your own copy of OS 2.00. LA S3000XL does not include it.</li>
+<li><span class="lcd">LA-S3000XL-OS-Patcher.html</span> and a current web browser.</li>
+</ul>
+<h2>Step 1: Get OS 2.00</h2>
+<p>The patcher accepts the following files. It finds the OS inside the file by itself.</p>
+<table>
+<tr><th>File</th><th>Source</th></tr>
+<tr><td>Disk image</td><td>On an S3000XL with OS 2.00, format a SCSI disk, then save to its first volume with type of save <span class="lcd">OPERATING SYSTEM</span>. Copy the image file from the SD card to the computer</td></tr>
+<tr><td>ROM image, 512 KB</td><td>OS 2.00, both ROMs joined</td></tr>
+<tr><td>OS file, 256 KB</td><td>The OS alone, taken from such a disk</td></tr>
+</table>
+<p>Versions other than 2.00 are refused.</p>
+<h2>Step 2: Make the disk image</h2>
+<ol>
+<li>Open the patcher page in the browser and drop the file on it. The file is not uploaded.</li>
+<li>Save <span class="lcd">HD50.img</span>, 134,217,728 bytes. It is an Akai-formatted disk with the OS in <span class="lcd">VOLUME 001</span>.</li>
+</ol>
+<div class="note warn"><strong>Do not rename the file.</strong> ZuluSCSI takes the SCSI ID from the name: <span class="lcd">HD50.img</span> is ID 5.</div>
+<h2>Step 3: Install</h2>
+<ol>
+<li>Copy an existing <span class="lcd">HD50.img</span> from the SD card to a computer. The new file replaces it, with all volumes in it.</li>
+<li>Copy the new file to the root of the SD card.</li>
+<li>Make sure no other device has ID 5. The sampler has ID 6.</li>
+<li>Switch on the drive first, then the sampler. An OS floppy disk in the drive has priority: remove it.</li>
+</ol>
+<p>After loading, the sampler shows one blank program, <span class="lcd">PGM01</span>, and the four wave samples.</p>
+{{shot:main|After power-on}}
+<h2>Your own sounds</h2>
+<p>You can save to the volumes of <span class="lcd">HD50.img</span>. A new version of LA S3000XL comes as a new disk image, so sounds in the old one must be copied first. It is simpler to keep sounds on a second disk image with another ID, for example <span class="lcd">HD40.img</span>.</p>
+<h2>Return to the factory OS</h2>
+<p>Remove <span class="lcd">HD50.img</span> from the SD card or disconnect the drive, then switch the sampler off and on.</p>
+<h2>If the factory OS starts</h2>
+<ul>
+<li>The drive was not ready. Leave it on and switch the sampler off and on.</li>
+<li>The file name is not exactly <span class="lcd">HD50.img</span>, or it is in a folder.</li>
+<li>Another device uses ID 5, or the SCSI cable or termination is faulty.</li>
+</ul>
+
+<h1 class="chapter" id="c3"><small>Chapter 3</small>Recording</h1>
+<p><span class="key">SAMPLE</span> opens RECORD SET-UP. There is no record time to set: a recording runs until it is stopped or memory is full.</p>
+{{shot:record|RECORD SET-UP}}
+<table>
+<tr><th>Field</th><th>Function</th></tr>
+<tr><td><span class="lcd">sample name</span></td><td>Filled in automatically: <span class="lcd">SAMPLE01</span>, <span class="lcd">SAMPLE02</span> and so on. <span class="key">-</span> / <span class="key">+</span> selects a name: KICK, SN, HH, OHH, BASS, PIANO, STRING, VOX, SYNTH, SFX, DRUM, DRM, LOOP, BREAK. The wheel selects a sample in memory to record over; <span class="lcd">exists!</span> appears</td></tr>
+<tr><td><span class="lcd">rate</span></td><td>7.00 to 44.10 kHz. The wheel moves through preset values, the number pad enters any value: 2976 is 29.76 kHz</td></tr>
+<tr><td><span class="lcd">bits</span></td><td>4, 8, 12 or 16</td></tr>
+<tr><td><span class="lcd">pitch</span></td><td>0 to +24 semitones. The sound is stored that many semitones higher, which saves memory</td></tr>
+<tr><td><span class="lcd">left</span></td><td>Time that still fits in memory with these settings</td></tr>
+</table>
+<p>Mode, source, start and monitor work as in OS 2.00. The default master level is +18 dB.</p>
+<h2>Recording a sample</h2>
+<ol>
+<li><span class="key">F2</span> REC opens the record page. <span class="key">F8</span> ARM makes it ready.</li>
+<li><span class="key">F7</span> GO starts, or the input level does if <span class="lcd">start</span> is <span class="lcd">INPUT LEVEL</span>.</li>
+<li><span class="key">F7</span> STOP keeps the take. <span class="key">F8</span> ABORT discards it.</li>
+</ol>
+{{shot:recording|Recording: elapsed and remaining time}}
+<p>The converters always run at their own rate. Rate, bits and pitch are applied after STOP, while <span class="lcd">CONVERTING</span> is shown. The next free name is then set for another take.</p>
+{{shot:rec_done|After STOP}}
+
+<h1 class="chapter" id="c4"><small>Chapter 4</small>Zones</h1>
+<p>The ZONE page divides a sample into zones while you play keys on an external MIDI keyboard. It then makes one sample for each zone and a program with every zone on its key. The source is not changed. The maximum is 64 zones.</p>
+<h2>Assigning zones</h2>
+<ol>
+<li><span class="key">SAMPLE</span>, Edit: select the sample. <span class="key">F7</span> ZONE.</li>
+</ol>
+{{shot:samples|SAMPLES IN MEMORY with ZONE on F7}}
+{{shot:zone_start|ZONE page}}
+<ol start="2">
+<li>Play a key. The sound starts; this key gets the first zone.</li>
+<li>Play another key at each point where a new zone should start.</li>
+<li><span class="key">F7</span> STOP or the end of the sound ends the last zone.</li>
+</ol>
+{{shot:zone_play|Zones while the sound plays}}
+<p>With <span class="lcd">auto:ON</span>, each start is moved to the nearest hit. <span class="key">F1</span> AUTO switches this off and on.</p>
+<h2>Editing zones</h2>
+{{shot:zone_edit2|Editing zone 2 of 3}}
+<table>
+<tr><th>Control</th><th>Function</th></tr>
+<tr><td>MIDI key</td><td>Selects the zone on that key and plays it</td></tr>
+<tr><td><span class="key">ENT/PLAY</span></td><td>Plays the zone again</td></tr>
+<tr><td>Wheel</td><td>Moves the start or end: from hit to hit with <span class="lcd">auto:ON</span>, by the selected digit with <span class="lcd">auto:OFF</span></td></tr>
+<tr><td>Cursor keys</td><td>Select the digit</td></tr>
+<tr><td><span class="key">F2</span> PREV, <span class="key">F3</span> NEXT</td><td>Select another zone</td></tr>
+<tr><td><span class="key">F4</span> &lt;--&gt;</td><td>Start or end</td></tr>
+<tr><td><span class="key">F5</span> ZIN, <span class="key">F6</span> ZOUT</td><td>Zoom</td></tr>
+<tr><td><span class="key">F7</span> GO</td><td>Makes the samples and the program, after a question</td></tr>
+<tr><td><span class="key">F8</span> EXIT</td><td>Leaves without making anything, after a question</td></tr>
+</table>
+<h2>Making the program</h2>
+{{shot:zone_make|F7 GO, then F7 again to confirm}}
+<p>The samples are named after the source: <span class="lcd">PULSE</span> becomes <span class="lcd">PULSE 01</span>, <span class="lcd">PULSE 02</span> and so on. The program gets the first free <span class="lcd">PGM</span> name.</p>
+{{shot:zone_done|Result: program 2 with three zones}}
+<ul>
+<li>Each sample has 0.5 ms of extra sound at both ends where the source has it. The start point stays on the hit.</li>
+<li>A stereo pair (<span class="lcd">-L</span> and <span class="lcd">-R</span>) is divided together and stays stereo.</li>
+<li>To change the pitch of all zones at once, use <span class="lcd">ED: ALL</span> on the SMP2 page of the program.</li>
+</ul>
+
+<h1 class="chapter" id="c5"><small>Chapter 5</small>Trim with Hit Detection</h1>
+<p>The TRIM page has the additional field <span class="lcd">auto</span>, at the right of <span class="lcd">end</span>. <span class="key">SAMPLE</span>, Edit, <span class="key">F2</span> TRIM.</p>
+{{shot:trim|TRIM page with auto}}
+<table>
+<tr><th>Setting</th><th>Wheel on start or end</th></tr>
+<tr><td><span class="lcd">auto:ON</span></td><td>Jumps from hit to hit</td></tr>
+<tr><td><span class="lcd">auto:OFF</span></td><td>Moves by the selected digit, as in OS 2.00</td></tr>
+</table>
+<p>The other functions of the page are unchanged.</p>
+
+<h1 class="chapter" id="c6"><small>Chapter 6</small>Print Effect</h1>
+<p>PRINT EFFECT calculates a reverb or a delay and writes the result to a new sample. No effects board is necessary. <span class="key">EFFECTS</span> opens the page. With an EB16 board installed, <span class="key">EFFECTS</span> opens the factory page and a second press opens PRINT EFFECT.</p>
+{{shot:print_hall|ASR HALL}}
+<h2>Fields</h2>
+<p>Select a field with the cursor keys. Change it with the wheel, with <span class="key">-</span> / <span class="key">+</span> in steps of 10, or with the number pad.</p>
+<table>
+<tr><th>Field</th><th>Function</th></tr>
+<tr><td><span class="lcd">sample</span></td><td>Source. <span class="lcd">ST</span> appears if its other side (<span class="lcd">-L</span> or <span class="lcd">-R</span>) is in memory; both are then processed in stereo</td></tr>
+<tr><td><span class="lcd">effect</span></td><td><span class="lcd">ASR HALL</span>: hall reverb after the Ensoniq ASR-10, reduced version. <span class="lcd">44K DELAY</span>: stereo delay after the ASR-10</td></tr>
+<tr><td><span class="lcd">preset</span></td><td>Four for each effect. <span class="lcd">*</span> appears when a value was changed</td></tr>
+</table>
+<table>
+<tr><th>Effect</th><th>Presets</th><th>Parameters</th></tr>
+<tr><td>ASR HALL</td><td>FAVORITE REVERB, SHORT REVERB, MEDIUM REVERB, LONG REVERB</td><td>Mix, Decay, LF Decay, Diffusion, HF Damping, HF Bandwidth, Detune Rate, Detune Amount: up to 99. Pre-Delay: up to 320 ms</td></tr>
+<tr><td>44K DELAY</td><td>STEREO BOUNCE, INFINITE LOOP, SLAP, TWIN PEAKS</td><td>Mix, Feedback: up to 99. Time L, Time R: up to 1300 ms</td></tr>
+</table>
+{{shot:print_delay|44K DELAY}}
+<h2>Keys</h2>
+<table>
+<tr><th>Key</th><th>Function</th></tr>
+<tr><td><span class="key">ENT/PLAY</span></td><td>Plays the sample; after HEAR, the preview</td></tr>
+<tr><td><span class="key">F5</span> HEAR</td><td>Preview: 2 seconds, mono, made from up to the first second of the sample. Nothing is stored. Calculation takes about 8 to 10 seconds for ASR HALL and 3 to 4 for 44K DELAY (measured in emulation). It can be played again until a value changes</td></tr>
+<tr><td><span class="key">F6</span> UNDO</td><td>Deletes the print and puts the source back in the programs. Available until the next print or until you leave the page</td></tr>
+<tr><td><span class="key">F7</span> GO</td><td>Prints. <span class="key">F8</span> stops the calculation and nothing is made</td></tr>
+<tr><td><span class="key">F8</span> EXIT</td><td>Leaves the page</td></tr>
+</table>
+{{shot:printed|After printing: PULSE R1, with UNDO}}
+<h2>The result</h2>
+<ul>
+<li>The print gets a new name: <span class="lcd">PIANO</span> becomes <span class="lcd">PIANO R1</span> with a reverb, <span class="lcd">PIANO D1</span> with a delay, then R2, D2 and so on.</li>
+<li>Every program that plays the source now plays the print. The source stays in memory, unchanged.</li>
+<li>Only the part from start to end is printed. The loop is dropped.</li>
+<li>A mono sample gives a mono print.</li>
+<li>The tail can be up to 10 seconds. If a program cuts it short, raise its release.</li>
+<li>Printing takes about 5 seconds for each second of sound at 29.76 kHz mono, longer at higher rates and in stereo (measured in emulation).</li>
+</ul>
+
+<h1 class="chapter" id="c7"><small>Chapter 7</small>Versions</h1>
+<table>
+<tr><th>Version</th><th>Changes</th></tr>
+<tr><td>2.07</td><td>First public version. Corrects wrong pitch, early cut-off and hanging sounds on the ZONE page; the same fault could affect HEAR and recording</td></tr>
+<tr><td>2.06</td><td>Corrects crashes caused by incoming MIDI</td></tr>
+<tr><td>2.05</td><td>HEAR on the PRINT EFFECT page</td></tr>
+<tr><td>2.04</td><td>PRINT EFFECT</td></tr>
+<tr><td>2.03</td><td>ZONE page, hit detection on TRIM, blank program at power-on</td></tr>
+<tr><td>2.02</td><td>New record page</td></tr>
+</table>
+<p>Contact: doctorbnetwork@gmail.com</p>
+<p>Akai and S3000XL are trademarks of their owner. Ensoniq and ASR-10 are trademarks of their owner. This project is not affiliated with or endorsed by them.</p>
+</body>
+</html>
