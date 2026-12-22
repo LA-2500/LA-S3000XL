@@ -10,9 +10,9 @@ Extended operating system for the **Akai S3000XL**, loaded from a SCSI disk imag
 
 | | |
 |---|---|
-| **[⬇ OS Patcher v2.09 (HTML)](../../releases/latest/download/LA-S3000XL-OS-Patcher.html)** | Makes the disk image from your own copy of OS 2.00, in the browser |
+| **[⬇ OS Patcher v2.10 (HTML)](../../releases/latest/download/LA-S3000XL-OS-Patcher.html)** | Makes the disk image from your own copy of OS 2.00, in the browser |
 | **[⬇ Quick Start (PDF)](../../releases/latest/download/LA-S3000XL-Quick-Start.pdf)** | Installation and first steps |
-| **[⬇ Operator's Manual v2.09 (PDF)](../../releases/latest/download/LA-S3000XL-Manual-v2.09.pdf)** | Full reference |
+| **[⬇ Operator's Manual v2.10 (PDF)](../../releases/latest/download/LA-S3000XL-Manual-v2.10.pdf)** | Full reference |
 
 The Akai OS is not distributed here. Your own copy of S3000XL OS 2.00 is required: the image of a disk on which a 2.00 unit has saved its operating system, or a 512 KB ROM image.
 
@@ -66,7 +66,7 @@ Everything else works as in OS 2.00, including file formats.
 ## Verification status
 
 - Start from disk: confirmed on hardware with ROM 1.50 and a ZuluSCSI.
-- Version 2.09: tested in emulation (MAME), hardware test open.
+- Version 2.10: tested in emulation (MAME), hardware test open.
 - Recording: MAME does not emulate the inputs, so it was tested with a simulated input signal only.
 - Not tested: units with an EB16 board, drive emulators other than ZuluSCSI.
 
@@ -79,7 +79,7 @@ Everything else works as in OS 2.00, including file formats.
 | `docs/manual/manual.html`, `docs/quickstart.html`, `tools/build_docs.py` | Manual and Quick Start sources, PDF build |
 | `docs/img`, `tools/shots.py` | Screens |
 
-SHA-256 of `HD50.img`: `d89cc1cefee4bb75b8ee24efc55affb95fe290fc8ba26416ff37de8ecdea65f7`.
+SHA-256 of `HD50.img`: `3c6a8470abcd1d6c2e3b1408139b7b6b2bd3b492286fa0d717d05ba03abbc362`.
 
 ## Contact
 

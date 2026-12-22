@@ -13,7 +13,7 @@ Any run of MIN bytes or more (zeros excepted) that exists in the stable part of 
 """
 import base64, hashlib, json, os, sys, zlib
 
-MIN, VERSION, BS, OSLEN = 8, '2.09', 0x2000, 0x40000
+MIN, VERSION, BS, OSLEN = 8, '2.10', 0x2000, 0x40000
 MARK = b'AKAI EMIS3000XL SAMPLER'
 HERE = os.path.dirname(os.path.abspath(__file__))
 
